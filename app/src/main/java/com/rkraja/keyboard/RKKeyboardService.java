@@ -2,7 +2,6 @@ package com.rkraja.keyboard;
 
 import android.inputmethodservice.InputMethodService;
 import android.view.View;
-import android.view.KeyEvent;
 import android.view.inputmethod.InputConnection;
 
 public class RKKeyboardService extends InputMethodService {
@@ -29,10 +28,7 @@ public class RKKeyboardService extends InputMethodService {
     public void pressEnter() {
         InputConnection ic = getCurrentInputConnection();
         if (ic != null) {
-            ic.sendKeyEvent(new KeyEvent(
-                KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER));
-            ic.sendKeyEvent(new KeyEvent(
-                KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER));
+            ic.commitText("\n", 1);
         }
     }
 }
