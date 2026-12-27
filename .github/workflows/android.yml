@@ -1,0 +1,48 @@
+
+name: Build DEAR BLOXU APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Install SDK packages
+        run: |
+          sdkmanager "platform-tools"
+          sdkmanager "platforms;android-29"
+          sdkmanager "build-tools;30.0.3"
+
+      - name: Extract project
+        run: |
+          mkdir source
+          unzip -o DEAR_BLOXU_Neon_Dark-1.zip -d source
+          chmod +x source/gradlew
+
+      - name: Build APK
+        working-directory: source
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DEAR-BLOXU-APK
+          path: source/app/build/outputs/apk/debug/app-debug.apk
