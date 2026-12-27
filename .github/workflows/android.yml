@@ -22,9 +22,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-29" "build-tools;30.0.3"
+        with:
+          packages: |
+            platforms;android-29
+            build-tools;30.0.3
 
       - name: Extract Android project
         run: |
